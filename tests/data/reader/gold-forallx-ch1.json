@@ -1,0 +1,1165 @@
+{
+ "source": "forallx-ch1.md",
+ "format": 2,
+ "about": "Gold facts for Stage 5.1 (#38), kernel-ready format 2. Drafted by Claude from forall x: Calgary ch. 1 (CC BY 4.0) and checked one by one by the owner on the review page (DD.2). Each fact keeps the owner's decision, its time and any note.",
+ "kinds": [
+  "definition",
+  "classification",
+  "property",
+  "rule"
+ ],
+ "kernel_predicates": [
+  "equals",
+  "implies",
+  "instance_of",
+  "is",
+  "not_instance_of",
+  "not_is",
+  "subclass_of",
+  "typically",
+  "typically_not"
+ ],
+ "facts": [
+  {
+   "id": "c01",
+   "kind": "property",
+   "subject": "logic",
+   "predicate": "used_for",
+   "object": "evaluating_arguments",
+   "kernel": false,
+   "quote": "What we will be focusing on here is its use in evaluating arguments",
+   "start": 63,
+   "end": 130,
+   "was": "logic — is used here for — evaluating arguments",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:05:18.105Z",
+    "note": "",
+    "seconds_since_previous_decision": null
+   }
+  },
+  {
+   "id": "c02",
+   "kind": "property",
+   "subject": "logic",
+   "predicate": "not_concerned_with",
+   "object": "teeth-gnashing_and_hair-pulling",
+   "kernel": false,
+   "quote": "Logic is not concerned with such teeth-gnashing and hair-pulling",
+   "start": 369,
+   "end": 433,
+   "was": "logic — is not concerned with — teeth-gnashing and hair-pulling",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:05:40.073Z",
+    "note": "",
+    "seconds_since_previous_decision": 22.0
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "classification",
+   "subject": "shouting_match",
+   "predicate": "not_subclass_of",
+   "object": "argument",
+   "kernel": false,
+   "quote": "They are not arguments, in our sense",
+   "start": 435,
+   "end": 471,
+   "was": "shouting match — not_is_a — argument",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:05:48.280Z",
+    "note": "",
+    "seconds_since_previous_decision": 8.2
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "classification",
+   "subject": "shouting_match",
+   "predicate": "subclass_of",
+   "object": "disagreement",
+   "kernel": true,
+   "quote": "they are just disagreements",
+   "start": 473,
+   "end": 500,
+   "was": "shouting match — is_a — disagreement",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:05:52.673Z",
+    "note": "",
+    "seconds_since_previous_decision": 4.4
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "definition",
+   "subject": "three_dots",
+   "predicate": "means",
+   "object": "therefore",
+   "kernel": false,
+   "quote": "The three dots on the third line of the argument are read ‘therefore.’",
+   "start": 699,
+   "end": 769,
+   "was": "three dots — means — therefore",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:06:00.329Z",
+    "note": "",
+    "seconds_since_previous_decision": 7.7
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "property",
+   "subject": "final_sentence_of_argument",
+   "predicate": "expresses",
+   "object": "conclusion",
+   "kernel": false,
+   "quote": "They indicate that the final sentence expresses the conclusion of the argument.",
+   "start": 770,
+   "end": 849,
+   "was": "final sentence — expresses — conclusion of the argument",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:43:45.914Z",
+    "note": "",
+    "seconds_since_previous_decision": 2005.0
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "classification",
+   "subject": "sentence_before_the_conclusion",
+   "predicate": "subclass_of",
+   "object": "premise",
+   "kernel": true,
+   "quote": "The two sentences before that are the premises of the argument.",
+   "start": 850,
+   "end": 913,
+   "was": "sentences before the conclusion — is_a — premises of the argument",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:43:51.481Z",
+    "note": "",
+    "seconds_since_previous_decision": 5.6
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "definition",
+   "subject": "valid_argument",
+   "predicate": "defined_as",
+   "object": "argument_whose_conclusion_follows_from_its_premises",
+   "kernel": false,
+   "quote": "you think the conclusion follows from the premises—that the argument, as we will say, is valid",
+   "start": 947,
+   "end": 1041,
+   "was": "valid argument — defined_as — the conclusion follows from the premises",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:07:41.648Z",
+    "note": "",
+    "seconds_since_previous_decision": 101.3
+   }
+  },
+  {
+   "id": "c09",
+   "kind": "property",
+   "subject": "logician",
+   "predicate": "interested_in",
+   "object": "argument",
+   "kernel": false,
+   "quote": "This is the sort of thing that logicians are interested in.",
+   "start": 1117,
+   "end": 1176,
+   "was": "logicians — are interested in — arguments",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:07:50.761Z",
+    "note": "",
+    "seconds_since_previous_decision": 9.1
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "definition",
+   "subject": "argument",
+   "predicate": "defined_as",
+   "object": "collection_of_premises_with_a_conclusion",
+   "kernel": false,
+   "quote": "an argument is any collection of premises, together with a conclusion",
+   "start": 1194,
+   "end": 1263,
+   "was": "argument — defined_as — any collection of premises, together with a conclusion",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:08:03.233Z",
+    "note": "",
+    "seconds_since_previous_decision": 12.5
+   }
+  },
+  {
+   "id": "c11",
+   "kind": "property",
+   "subject": "single_sentence",
+   "predicate": "can_contain",
+   "object": "complete_argument",
+   "kernel": false,
+   "quote": "a single sentence can contain a complete argument",
+   "start": 1784,
+   "end": 1833,
+   "was": "single sentence — can contain — complete argument",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:08:08.040Z",
+    "note": "",
+    "seconds_since_previous_decision": 4.8
+   }
+  },
+  {
+   "id": "c12",
+   "kind": "property",
+   "subject": "argument",
+   "predicate": "typically",
+   "object": "starts_with_premises",
+   "kernel": true,
+   "quote": "Many arguments start with premises, and end with a conclusion, but not all of them.",
+   "start": 1958,
+   "end": 2041,
+   "was": "many arguments — start with — premises",
+   "changed": true,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:43:59.705Z",
+    "note": "",
+    "seconds_since_previous_decision": 8.2
+   }
+  },
+  {
+   "id": "c13",
+   "kind": "property",
+   "subject": "argument",
+   "predicate": "typically",
+   "object": "ends_with_a_conclusion",
+   "kernel": true,
+   "quote": "Many arguments start with premises, and end with a conclusion, but not all of them.",
+   "start": 1958,
+   "end": 2041,
+   "was": "many arguments — end with — conclusion",
+   "changed": true,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:44:00.465Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.8
+   }
+  },
+  {
+   "id": "c14",
+   "kind": "rule",
+   "subject": "analysing_an_argument",
+   "predicate": "first_step",
+   "object": "separating_the_conclusion_from_the_premises",
+   "kernel": false,
+   "quote": "So the first thing to do is to separate out the conclusion from the premises.",
+   "start": 2561,
+   "end": 2638,
+   "was": "analysing an argument — starts with — separating the conclusion from the premises",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:08:44.545Z",
+    "note": "",
+    "seconds_since_previous_decision": 36.5
+   }
+  },
+  {
+   "id": "c15",
+   "kind": "classification",
+   "subject": "so",
+   "predicate": "instance_of",
+   "object": "conclusion_indicator_word",
+   "kernel": true,
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770,
+   "was": "so — is_a — conclusion indicator word",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:08:55.528Z",
+    "note": "",
+    "seconds_since_previous_decision": 11.0
+   }
+  },
+  {
+   "id": "c16",
+   "kind": "classification",
+   "subject": "therefore",
+   "predicate": "instance_of",
+   "object": "conclusion_indicator_word",
+   "kernel": true,
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770,
+   "was": "therefore — is_a — conclusion indicator word",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:09:00.529Z",
+    "note": "",
+    "seconds_since_previous_decision": 5.0
+   }
+  },
+  {
+   "id": "c17",
+   "kind": "classification",
+   "subject": "hence",
+   "predicate": "instance_of",
+   "object": "conclusion_indicator_word",
+   "kernel": true,
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770,
+   "was": "hence — is_a — conclusion indicator word",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:09:01.721Z",
+    "note": "",
+    "seconds_since_previous_decision": 1.2
+   }
+  },
+  {
+   "id": "c18",
+   "kind": "classification",
+   "subject": "thus",
+   "predicate": "instance_of",
+   "object": "conclusion_indicator_word",
+   "kernel": true,
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770,
+   "was": "thus — is_a — conclusion indicator word",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:09:03.105Z",
+    "note": "",
+    "seconds_since_previous_decision": 1.4
+   }
+  },
+  {
+   "id": "c19",
+   "kind": "classification",
+   "subject": "accordingly",
+   "predicate": "instance_of",
+   "object": "conclusion_indicator_word",
+   "kernel": true,
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770,
+   "was": "accordingly — is_a — conclusion indicator word",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:09:05.129Z",
+    "note": "",
+    "seconds_since_previous_decision": 2.0
+   }
+  },
+  {
+   "id": "c20",
+   "kind": "classification",
+   "subject": "consequently",
+   "predicate": "instance_of",
+   "object": "conclusion_indicator_word",
+   "kernel": true,
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770,
+   "was": "consequently — is_a — conclusion indicator word",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:09:06.617Z",
+    "note": "",
+    "seconds_since_previous_decision": 1.5
+   }
+  },
+  {
+   "id": "c21",
+   "kind": "classification",
+   "subject": "since",
+   "predicate": "instance_of",
+   "object": "premise_indicator_word",
+   "kernel": true,
+   "quote": "since, because, given that",
+   "start": 2992,
+   "end": 3018,
+   "was": "since — is_a — premise indicator word",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:09:07.520Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.9
+   }
+  },
+  {
+   "id": "c22",
+   "kind": "classification",
+   "subject": "because",
+   "predicate": "instance_of",
+   "object": "premise_indicator_word",
+   "kernel": true,
+   "quote": "since, because, given that",
+   "start": 2992,
+   "end": 3018,
+   "was": "because — is_a — premise indicator word",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:09:09.153Z",
+    "note": "",
+    "seconds_since_previous_decision": 1.6
+   }
+  },
+  {
+   "id": "c23",
+   "kind": "classification",
+   "subject": "given_that",
+   "predicate": "instance_of",
+   "object": "premise_indicator_word",
+   "kernel": true,
+   "quote": "since, because, given that",
+   "start": 2992,
+   "end": 3018,
+   "was": "given that — is_a — premise indicator word",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:09:10.481Z",
+    "note": "",
+    "seconds_since_previous_decision": 1.3
+   }
+  },
+  {
+   "id": "c24",
+   "kind": "rule",
+   "subject": "analysing_an_argument",
+   "predicate": "has_no_substitute_for",
+   "object": "a_good_nose",
+   "kernel": false,
+   "quote": "But in analysing an argument, there is no substitute for a good nose.",
+   "start": 3020,
+   "end": 3089,
+   "was": "analysing an argument — has no substitute for — a good nose",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:09:12.105Z",
+    "note": "",
+    "seconds_since_previous_decision": 1.6
+   }
+  },
+  {
+   "id": "c25",
+   "kind": "definition",
+   "subject": "argument",
+   "predicate": "defined_as",
+   "object": "series_of_sentences",
+   "kernel": false,
+   "quote": "we can define an argument as a series of sentences",
+   "start": 3130,
+   "end": 3180,
+   "was": "argument — defined_as — a series of sentences",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:09:19.857Z",
+    "note": "",
+    "seconds_since_previous_decision": 7.8
+   }
+  },
+  {
+   "id": "c26",
+   "kind": "classification",
+   "subject": "sentence_at_the_beginning_of_an_argument",
+   "predicate": "subclass_of",
+   "object": "premise",
+   "kernel": true,
+   "quote": "The sentences at the beginning of the series are premises.",
+   "start": 3182,
+   "end": 3240,
+   "was": "sentences at the beginning of the series — is_a — premises",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:09:34.481Z",
+    "note": "",
+    "seconds_since_previous_decision": 14.6
+   }
+  },
+  {
+   "id": "c27",
+   "kind": "classification",
+   "subject": "final_sentence_of_an_argument",
+   "predicate": "subclass_of",
+   "object": "conclusion",
+   "kernel": true,
+   "quote": "The final sentence in the series is the conclusion.",
+   "start": 3241,
+   "end": 3292,
+   "was": "final sentence in the series — is_a — conclusion",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:10:05.155Z",
+    "note": "",
+    "seconds_since_previous_decision": 30.7
+   }
+  },
+  {
+   "id": "c28",
+   "kind": "rule",
+   "subject": "true_premises_and_good_argument",
+   "predicate": "implies",
+   "object": "reason_to_accept_the_conclusion",
+   "kernel": true,
+   "quote": "If the premises are true and the argument is a good one, then you have a reason to accept the conclusion.",
+   "start": 3293,
+   "end": 3398,
+   "was": "true premises in a good argument — give — a reason to accept the conclusion",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:10:06.729Z",
+    "note": "",
+    "seconds_since_previous_decision": 1.6
+   }
+  },
+  {
+   "id": "c29",
+   "kind": "property",
+   "subject": "logic",
+   "predicate": "only_interested_in",
+   "object": "sentence_that_can_be_true_or_false",
+   "kernel": false,
+   "quote": "In logic, we are only interested in sentences that can figure as a premise or conclusion of an argument, i.e., sentences that can be true or false.",
+   "start": 3400,
+   "end": 3547,
+   "was": "logic — is only interested in — sentences that can be true or false",
+   "changed": false,
+   "previously_approved": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:10:20.931Z",
+    "note": "",
+    "seconds_since_previous_decision": 14.2
+   }
+  },
+  {
+   "id": "c30",
+   "kind": "definition",
+   "subject": "sentence_in_logic",
+   "predicate": "defined_as",
+   "object": "sentence_that_can_be_true_or_false",
+   "kernel": false,
+   "quote": "define a sentence as a sentence that can be true or false",
+   "start": 3609,
+   "end": 3666,
+   "was": "sentence — defined_as — a sentence that can be true or false",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:44:22.442Z",
+    "note": "not necessarily",
+    "seconds_since_previous_decision": 22.0
+   }
+  },
+  {
+   "id": "c31",
+   "kind": "property",
+   "subject": "sentence_of_unknown_truth",
+   "predicate": "can_be_part_of",
+   "object": "argument",
+   "kernel": false,
+   "quote": "a sentence is not disqualified from being part of an argument because we don’t know if it is true or false",
+   "start": 4069,
+   "end": 4175,
+   "was": "sentence with unknown truth — can still be part of — an argument",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:44:42.969Z",
+    "note": "not necessarily",
+    "seconds_since_previous_decision": 20.5
+   }
+  },
+  {
+   "id": "c32",
+   "kind": "property",
+   "subject": "sentence_that_can_be_true_or_false",
+   "predicate": "can_play_role_of",
+   "object": "premise_or_conclusion",
+   "kernel": false,
+   "quote": "If it is the kind of sentence that could be true or false it can play the role of premise or conclusion.",
+   "start": 4233,
+   "end": 4337,
+   "was": "sentence that could be true or false — can play the role of — premise or conclusion",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:44:49.210Z",
+    "note": "",
+    "seconds_since_previous_decision": 6.2
+   }
+  },
+  {
+   "id": "c33",
+   "kind": "classification",
+   "subject": "‘Are you sleepy yet?’",
+   "predicate": "instance_of",
+   "object": "interrogative_sentence",
+   "kernel": true,
+   "quote": "In a grammar class, ‘Are you sleepy yet?’ would count as an interrogative sentence.",
+   "start": 4491,
+   "end": 4574,
+   "was": "‘Are you sleepy yet?’ — is_a — interrogative sentence",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:44:54.441Z",
+    "note": "",
+    "seconds_since_previous_decision": 5.2
+   }
+  },
+  {
+   "id": "c34",
+   "kind": "property",
+   "subject": "question",
+   "predicate": "is",
+   "object": "neither_true_nor_false",
+   "kernel": true,
+   "quote": "the question itself is neither true nor false",
+   "start": 4627,
+   "end": 4672,
+   "was": "question — is — neither true nor false",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:08.409Z",
+    "note": "",
+    "seconds_since_previous_decision": 14.0
+   }
+  },
+  {
+   "id": "c35",
+   "kind": "classification",
+   "subject": "question",
+   "predicate": "not_subclass_of",
+   "object": "sentence_in_logic",
+   "kernel": false,
+   "quote": "questions will not count as sentences in logic",
+   "start": 4691,
+   "end": 4737,
+   "was": "question — not_is_a — sentence in logic",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:10.497Z",
+    "note": "",
+    "seconds_since_previous_decision": 2.1
+   }
+  },
+  {
+   "id": "c36",
+   "kind": "classification",
+   "subject": "answer",
+   "predicate": "typically",
+   "object": "sentence_in_logic",
+   "kernel": true,
+   "quote": "Generally, questions will not count as sentences, but answers will.",
+   "start": 4867,
+   "end": 4934,
+   "was": "answer — is_a — sentence",
+   "changed": true,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:10.714Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.2
+   }
+  },
+  {
+   "id": "c37",
+   "kind": "classification",
+   "subject": "‘What is this course about?’",
+   "predicate": "not_instance_of",
+   "object": "sentence_in_logic",
+   "kernel": true,
+   "quote": "‘What is this course about?’ is not a sentence (in our sense).",
+   "start": 4936,
+   "end": 4998,
+   "was": "‘What is this course about?’ — not_is_a — sentence",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:11.817Z",
+    "note": "",
+    "seconds_since_previous_decision": 1.1
+   }
+  },
+  {
+   "id": "c38",
+   "kind": "classification",
+   "subject": "‘No one knows what this course is about’",
+   "predicate": "instance_of",
+   "object": "sentence_in_logic",
+   "kernel": true,
+   "quote": "‘No one knows what this course is about’ is a sentence.",
+   "start": 4999,
+   "end": 5054,
+   "was": "‘No one knows what this course is about’ — is_a — sentence",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:12.353Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.5
+   }
+  },
+  {
+   "id": "c39",
+   "kind": "property",
+   "subject": "command",
+   "predicate": "often_phrased_as",
+   "object": "imperative",
+   "kernel": false,
+   "quote": "Commands are often phrased as imperatives",
+   "start": 5073,
+   "end": 5114,
+   "was": "command — is often phrased as — imperative",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:13.145Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.8
+   }
+  },
+  {
+   "id": "c40",
+   "kind": "property",
+   "subject": "command",
+   "predicate": "is",
+   "object": "neither_true_nor_false",
+   "kernel": true,
+   "quote": "the command is neither true nor false",
+   "start": 5295,
+   "end": 5332,
+   "was": "command — is — neither true nor false",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:13.641Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.5
+   }
+  },
+  {
+   "id": "c41",
+   "kind": "property",
+   "subject": "command",
+   "predicate": "not_always_phrased_as",
+   "object": "imperative",
+   "kernel": false,
+   "quote": "commands are not always phrased as imperatives",
+   "start": 5354,
+   "end": 5400,
+   "was": "command — is not always phrased as — imperative",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:14.370Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.7
+   }
+  },
+  {
+   "id": "c42",
+   "kind": "classification",
+   "subject": "‘You will respect my authority’",
+   "predicate": "instance_of",
+   "object": "sentence_in_logic",
+   "kernel": true,
+   "quote": "‘You will respect my authority’ is either true or false—either you will or you will not—and so it counts as a sentence in the logical sense.",
+   "start": 5402,
+   "end": 5542,
+   "was": "‘You will respect my authority’ — is_a — sentence",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:15.345Z",
+    "note": "",
+    "seconds_since_previous_decision": 1.0
+   }
+  },
+  {
+   "id": "c43",
+   "kind": "classification",
+   "subject": "‘Wake up!’",
+   "predicate": "instance_of",
+   "object": "imperative_sentence",
+   "kernel": true,
+   "quote": "Commands are often phrased as imperatives like ‘Wake up!’, ‘Sit up straight’, and so on. In a grammar class, these would count as imperative sentences.",
+   "start": 5073,
+   "end": 5224,
+   "was": "‘Wake up!’ — is_a — imperative sentence",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:15.921Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.6
+   }
+  },
+  {
+   "id": "c44",
+   "kind": "property",
+   "subject": "‘Ouch!’",
+   "predicate": "sometimes_called",
+   "object": "exclamatory_sentence",
+   "kernel": false,
+   "quote": "‘Ouch!’ is sometimes called an exclamatory sentence",
+   "start": 5562,
+   "end": 5613,
+   "was": "‘Ouch!’ — is sometimes called — exclamatory sentence",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:16.793Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.9
+   }
+  },
+  {
+   "id": "c45",
+   "kind": "property",
+   "subject": "‘Ouch!’",
+   "predicate": "is",
+   "object": "neither_true_nor_false",
+   "kernel": true,
+   "quote": "‘Ouch!’ is sometimes called an exclamatory sentence, but it is neither true nor false.",
+   "start": 5562,
+   "end": 5648,
+   "was": "‘Ouch!’ — is — neither true nor false",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:17.498Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.7
+   }
+  },
+  {
+   "id": "c46",
+   "kind": "definition",
+   "subject": "‘Ouch, I hurt my toe!’",
+   "predicate": "means",
+   "object": "‘I hurt my toe.’",
+   "kernel": false,
+   "quote": "We will treat ‘Ouch, I hurt my toe!’ as meaning the same thing as ‘I hurt my toe.’",
+   "start": 5649,
+   "end": 5731,
+   "was": "‘Ouch, I hurt my toe!’ — means — ‘I hurt my toe.’",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:18.154Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.7
+   }
+  },
+  {
+   "id": "c47",
+   "kind": "property",
+   "subject": "‘ouch’",
+   "predicate": "does_not_add",
+   "object": "anything_that_could_be_true_or_false",
+   "kernel": false,
+   "quote": "The ‘ouch’ does not add anything that could be true or false.",
+   "start": 5732,
+   "end": 5793,
+   "was": "‘ouch’ — does not add — anything that could be true or false",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:18.633Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.5
+   }
+  },
+  {
+   "id": "c48",
+   "kind": "classification",
+   "subject": "‘I am not sleepy.’",
+   "predicate": "instance_of",
+   "object": "sentence_in_logic",
+   "kernel": true,
+   "quote": "‘I am not sleepy.’ This is either true or false, and so it is a sentence in the logical sense.",
+   "start": 4772,
+   "end": 4866,
+   "was": "‘I am not sleepy.’ — is_a — sentence",
+   "changed": false,
+   "previously_approved": false,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:19.858Z",
+    "note": "",
+    "seconds_since_previous_decision": 1.2
+   }
+  },
+  {
+   "id": "n01",
+   "kind": "definition",
+   "subject": "argument",
+   "predicate": "has_part",
+   "object": "premise",
+   "kernel": false,
+   "quote": "an argument is any collection of premises, together with a conclusion",
+   "start": 1194,
+   "end": 1263,
+   "was": null,
+   "changed": false,
+   "previously_approved": false,
+   "new": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:20.521Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.7
+   }
+  },
+  {
+   "id": "n02",
+   "kind": "definition",
+   "subject": "argument",
+   "predicate": "has_part",
+   "object": "conclusion",
+   "kernel": false,
+   "quote": "an argument is any collection of premises, together with a conclusion",
+   "start": 1194,
+   "end": 1263,
+   "was": null,
+   "changed": false,
+   "previously_approved": false,
+   "new": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:21.225Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.7
+   }
+  },
+  {
+   "id": "n03",
+   "kind": "classification",
+   "subject": "argument",
+   "predicate": "subclass_of",
+   "object": "series_of_sentences",
+   "kernel": true,
+   "quote": "we can define an argument as a series of sentences",
+   "start": 3130,
+   "end": 3180,
+   "was": null,
+   "changed": false,
+   "previously_approved": false,
+   "new": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:21.834Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.6
+   }
+  },
+  {
+   "id": "n04",
+   "kind": "property",
+   "subject": "sentence_in_logic",
+   "predicate": "is",
+   "object": "true_or_false",
+   "kernel": true,
+   "quote": "define a sentence as a sentence that can be true or false",
+   "start": 3609,
+   "end": 3666,
+   "was": null,
+   "changed": false,
+   "previously_approved": false,
+   "new": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:22.282Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.4
+   }
+  },
+  {
+   "id": "n05",
+   "kind": "classification",
+   "subject": "imperative_sentence",
+   "predicate": "not_subclass_of",
+   "object": "sentence_in_logic",
+   "kernel": false,
+   "quote": "the command is neither true nor false",
+   "start": 5295,
+   "end": 5332,
+   "was": null,
+   "changed": false,
+   "previously_approved": false,
+   "new": true,
+   "review": {
+    "decision": "approved",
+    "at": "2026-11-30T14:45:22.945Z",
+    "note": "",
+    "seconds_since_previous_decision": 0.7
+   }
+  }
+ ],
+ "not_claims": [
+  {
+   "quote": "Either the butler or the gardener did it.",
+   "why": "an example premise, not something the book asserts",
+   "start": 572,
+   "end": 613
+  },
+  {
+   "quote": "The butler didn’t do it.",
+   "why": "an example premise",
+   "start": 615,
+   "end": 639
+  },
+  {
+   "quote": "The butler has an alibi; so they cannot have done it.",
+   "why": "an example argument",
+   "start": 1846,
+   "end": 1899
+  },
+  {
+   "quote": "‘Rudolf Carnap was born in Ronsdorf’",
+   "why": "quoted as an example of a sentence",
+   "start": 3868,
+   "end": 3904
+  },
+  {
+   "quote": "‘Simone de Beauvoir liked taking walks’",
+   "why": "quoted as an example of a sentence",
+   "start": 3908,
+   "end": 3947
+  },
+  {
+   "quote": "‘Rhubarb is tasty’",
+   "why": "quoted as an example of an opinion",
+   "start": 4033,
+   "end": 4051
+  }
+ ],
+ "review_summary": {
+  "approved": 53,
+  "fixed": 0,
+  "rejected": 0,
+  "with_notes": {
+   "c30": "not necessarily",
+   "c31": "not necessarily"
+  },
+  "decided_within_2_seconds_of_the_previous": [
+   "c13",
+   "c17",
+   "c18",
+   "c20",
+   "c21",
+   "c22",
+   "c23",
+   "c24",
+   "c28",
+   "c36",
+   "c37",
+   "c38",
+   "c39",
+   "c40",
+   "c41",
+   "c42",
+   "c43",
+   "c44",
+   "c45",
+   "c46",
+   "c47",
+   "c48",
+   "n01",
+   "n02",
+   "n03",
+   "n04",
+   "n05"
+  ]
+ }
+}
