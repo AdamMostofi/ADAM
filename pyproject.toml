@@ -29,6 +29,10 @@ dev = [
     "pytest>=7.0.0",
     "hypothesis>=6.0.0",
 ]
+reader = [
+    "en-core-web-sm",
+    "spacy>=3.7,<4",
+]
 
 [tool.setuptools.packages.find]
 include = ["kernel*", "memory*", "learning*", "interface*"]
@@ -39,3 +43,6 @@ namespaces = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
