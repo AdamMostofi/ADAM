@@ -31,7 +31,12 @@ dev = [
 ]
 reader = [
     "en-core-web-sm",
+    "flax>=0.10.7",
+    "jax[cpu]>=0.4.30",
+    "optax>=0.2.9",
     "pypdf>=5,<7",
+    "safetensors>=0.8.0",
+    "sentencepiece>=0.2",
     "spacy>=3.7,<4",
 ]
 
