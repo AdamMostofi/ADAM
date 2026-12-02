@@ -108,3 +108,38 @@ are 2–8 MB and much faster, though less accurate, because words don't affect e
    and term vectors, cue words, word order, negation, and the distance between the terms.
 5. **Grow the training data** Snowball-style, with weak labels from the rules; owner review is the final say.
 6. **Score it** with the same harness, gold sets and metrics as the three readers before it.
+
+## Addendum (2026-12-02): a tiny model under 50 MB
+
+The owner asked for a tiny model, under 50 MB, to add to the pipeline.
+
+**What exists:**
+- No generative model under 50 MB is published for fact or triple extraction. The smallest found are about
+  0.5B parameters (NuExtract-tiny, Qwen2.5-0.5B, SmolLM2-360M), hundreds of MB even when quantised.
+  SmolLM2-135M's ONNX file is 540 MB.
+- GLiNER relation models are 283 MB or more in int8 ([iunera](https://www.iunera.com/kraken/machine-learning-ai/gliner-neuro-symbolic-extractor-int8-onnx-schema-org-json-ld-java-python/));
+  knowledgator/gliner-relex-multi-v1.0 is 1,275 MB.
+
+**The key finding:** in [Sub-Billion, Super-Frontier](https://arxiv.org/abs/2606.22606) (June 2026), small models
+fine-tuned on the task beat frontier LLMs at relation extraction (F1 0.83 vs 0.69). The authors say the gain comes
+from **task adaptation, not generation**: a fine-tuned RoBERTa *encoder* also beat the frontier models, and model
+size added little.
+
+**Tiny encoders that fit** (fp32 sizes from the Hugging Face API; int8 is about a quarter):
+
+| Model | Parameters | Size (fp32) | Size (int8, about) |
+|---|---|---|---|
+| prajjwal1/bert-tiny | 4M | 18 MB | 5 MB |
+| prajjwal1/bert-mini | 11M | 45 MB | 12 MB |
+| google/electra-small-discriminator | 14M | 54 MB | 14 MB |
+| all-MiniLM-L6-v2 (already in ADAM) | 22M | — | 23 MB |
+| google/t5-efficient-tiny (generative) | 16M | 62 MB | 16 MB |
+
+**The design:** fine-tune one of these encoders as the step-4 relation classifier. Its input is the sentence with
+the two candidate terms marked; its output is a kernel relation or "no fact". It plugs into the classical
+pipeline, replacing the random forest.
+- **Training cost:** tiny encoders train in minutes on a CPU with a few hundred MB of RAM, or on a free Kaggle or
+  Colab GPU.
+- **Inference:** an int8 ONNX file on the onnxruntime ADAM already has.
+- **What it needs:** labelled data beyond the 80 gold facts: teacher drafts approved by the owner, plus public
+  definition sets (DEFT, WCL, WFMALL; their licences must be checked).
