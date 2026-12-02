@@ -84,6 +84,47 @@ class Doc:
         return out
 
 
+EXTRA: list = []          # (x, labels) from public datasets, added to every fit
+
+
+def extra_rows(path, tagger, embed, max_with, max_without, neg_per_sentence, seed=0):
+    """Labelled pair rows from a build_training.py JSONL file: every matched pair, plus a few unmatched ones."""
+    recs = [json.loads(line) for line in open(path, encoding="utf-8")]
+    r = np.random.default_rng(seed)
+    with_f = [x for x in recs if x["facts"]]
+    without = [x for x in recs if not x["facts"]]
+    pick = [with_f[i] for i in r.permutation(len(with_f))[:max_with]] +            [without[i] for i in r.permutation(len(without))[:max_without]]
+    xs, ys, matched = [], [], 0
+    for rec in pick:
+        text = rec["text"]
+        toks = tokenize(text)
+        cands = phrases(text, toks, tagger.tag([t.text for t in toks]))
+        pairs = candidate_pairs(cands, (0, len(text)))
+        labs = []
+        for pr in pairs:
+            lab = None
+            for f in rec["facts"]:
+                if token_f1(pr.a.text, f["subject"]) >= 0.5 and token_f1(pr.b.text, f["object"]) >= 0.5:
+                    lab = f["family"]
+                    break
+            labs.append(lab)
+        pos = [k for k, lab in enumerate(labs) if lab]
+        neg = [k for k, lab in enumerate(labs) if not lab]
+        matched += bool(pos)
+        neg = list(r.choice(neg, size=min(len(neg), neg_per_sentence), replace=False)) if neg else []
+        keep = pos[:6] + neg
+        if keep:
+            xs.append(features([pairs[k] for k in keep], text, embed, batch=64).astype(np.float16))
+            ys += [labs[k] for k in keep]
+    return np.vstack(xs), ys, matched
+
+
+def fit(x, y, l2):
+    for ex, ey in EXTRA:
+        x, y = np.vstack([x, ex.astype(np.float32)]), list(y) + list(ey)
+    return PairClassifier(l2=l2).fit(x, y)
+
+
 def training_rows(doc, idx):
     xs, ys = [], []
     for i in idx:
@@ -130,7 +171,7 @@ def pick_threshold(doc, idx, l2):
         x, y = training_rows(doc, tr)
         if not any(lab is not None for lab in y):
             continue
-        clf = PairClassifier(l2=l2).fit(x, y)
+        clf = fit(x, y, l2)
         for t in grid:
             oof[t] += predict(doc, folds[k], clf, t)
     keep = [doc.spans[i] for i in idx]
@@ -144,26 +185,46 @@ def main():
     ap.add_argument("--geb")
     ap.add_argument("--out")
     ap.add_argument("--l2", type=float, default=1e-2)
+    ap.add_argument("--extra", action="append", default=[], help="build_training.py JSONL to add")
+    ap.add_argument("--extra-with", type=int, default=1500)
+    ap.add_argument("--extra-without", type=int, default=500)
+    ap.add_argument("--extra-neg", type=int, default=8)
+    ap.add_argument("--load", help="score with a model saved by an earlier --out run instead of training")
+    ap.add_argument("--threads", type=int, help="onnxruntime threads (default: all cores)")
     args = ap.parse_args()
 
-    from memory.semantic_index import MiniLMEncoder
-    enc = MiniLMEncoder()
+    from factreader.embed import MiniLM
+    enc = MiniLM(threads=args.threads)
     tagger = PerceptronTagger()
 
+    for path in ([] if args.load else args.extra):
+        t = time.perf_counter()
+        ex, ey, matched = extra_rows(path, tagger, enc.embed, args.extra_with, args.extra_without, args.extra_neg)
+        EXTRA.append((ex, ey))
+        print(json.dumps({"extra": Path(path).name, "rows": len(ey), "fact_rows": sum(v is not None for v in ey),
+                          "sentences_with_a_matched_fact": matched, "seconds": round(time.perf_counter() - t)}))
     t0 = time.perf_counter()
     primer = Doc(PRIMER, tagger, enc.embed)
     t_feat = time.perf_counter() - t0
-    split = {tuple(s) for s in json.loads((Path.home() / ".adam-data/reader/train/split.json").read_text())["train"]}
-    train = [i for i, s in enumerate(primer.spans) if s in split]
-    test = [i for i, s in enumerate(primer.spans) if s not in split]
+    train = list(range(0, len(primer.spans), 2))     # the same alternating split as split.py
+    test = list(range(1, len(primer.spans), 2))
 
-    threshold, cv = pick_threshold(primer, train, args.l2)
-    x, y = training_rows(primer, train)
-    t1 = time.perf_counter()
-    clf = PairClassifier(l2=args.l2).fit(x, y)
-    t_train = time.perf_counter() - t1
-    print(json.dumps({"train_rows": len(y), "train_facts": sum(v is not None for v in y),
-                      "threshold": threshold, "cv_f1": cv, "train_seconds": round(t_train, 2)}))
+    if args.load:
+        meta = json.loads((Path(args.load) / "classic-meta.json").read_text())
+        threshold = meta["threshold"]
+        clf = PairClassifier.load(Path(args.load) / "classic-model.npz")
+        all_train = PairClassifier.load(Path(args.load) / "classic-model-all.npz")
+        print(json.dumps({"loaded": args.load, "threshold": threshold}))
+    else:
+        threshold, cv = pick_threshold(primer, train, args.l2)
+        x, y = training_rows(primer, train)
+        t1 = time.perf_counter()
+        clf = fit(x, y, args.l2)
+        t_train = time.perf_counter() - t1
+        all_train = fit(*training_rows(primer, list(range(len(primer.spans)))), args.l2)
+        print(json.dumps({"train_rows": len(y) + sum(len(ey) for _, ey in EXTRA),
+                          "train_facts": sum(v is not None for v in y) + sum(v is not None for _, ey in EXTRA for v in ey),
+                          "threshold": threshold, "cv_f1": cv, "train_seconds": round(t_train, 2)}))
 
     results = {}
     preds = predict(primer, test, clf, threshold)
@@ -175,7 +236,6 @@ def main():
     results["seconds_per_page_features"] = round(t_feat / pages, 3)
     if args.geb:
         geb = Doc(args.geb, tagger, enc.embed, cache=False)
-        all_train = PairClassifier(l2=args.l2).fit(*training_rows(primer, list(range(len(primer.spans)))))
         geb_preds = predict(geb, list(range(len(geb.spans))), all_train, threshold)
         results["geb"] = score(geb_preds, geb.gold, REVIEW_SECONDS)
         results["geb_cues"] = score(predict(geb, list(range(len(geb.spans))), all_train, threshold, cues=True),
@@ -187,7 +247,11 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         (out / "classic-primer-test.json").write_text(json.dumps({"reader": "classic", "predictions": preds},
                                                                  ensure_ascii=False, indent=1))
-        clf.save(out / "classic-model.npz")
+        if not args.load:
+            clf.save(out / "classic-model.npz")
+            all_train.save(out / "classic-model-all.npz")
+            (out / "classic-meta.json").write_text(json.dumps({"threshold": threshold, "extra": args.extra,
+                                                               "results": results}, indent=1))
         print("primer test predictions:")
         for p in preds_cue:
             print(f"  {p['confidence']:.2f}  {p['subject']!r} —{p['predicate']}→ {p['object']!r}")

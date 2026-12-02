@@ -18,9 +18,10 @@ FAMILY_PREDICATE = {"isa": "subclass_of", "is": "is", "neg": "not_is", "def": "d
 
 
 def _standardise(x: np.ndarray, mean=None, std=None):
+    x = np.asarray(x, dtype=np.float32)
     if mean is None:
-        mean, std = x.mean(axis=0), x.std(axis=0) + 1e-6
-    return (x - mean) / std, mean, std
+        mean, std = x.mean(axis=0), x.std(axis=0) + np.float32(1e-6)
+    return ((x - mean) / std).astype(np.float32), mean.astype(np.float32), std.astype(np.float32)
 
 
 def _softmax(z: np.ndarray) -> np.ndarray:
@@ -32,13 +33,14 @@ def _softmax(z: np.ndarray) -> np.ndarray:
 def train_logreg(x: np.ndarray, y: np.ndarray, classes: int, l2: float, steps: int = 400, lr: float = 0.5,
                  balanced: bool = True) -> tuple[np.ndarray, np.ndarray]:
     """Weights (d, k) and bias (k,) for labels y in [0, classes)."""
+    x = np.ascontiguousarray(x, dtype=np.float32)    # float32 throughout: half the memory, and BLAS stays fast
     n, d = x.shape
-    w = np.zeros((d, classes), dtype=np.float64)
-    b = np.zeros(classes, dtype=np.float64)
-    onehot = np.eye(classes)[y]
-    counts = np.bincount(y, minlength=classes).astype(np.float64)
-    weight = (n / (classes * np.maximum(counts, 1)))[y] if balanced else np.ones(n)
-    weight = weight / weight.sum()
+    w = np.zeros((d, classes), dtype=np.float32)
+    b = np.zeros(classes, dtype=np.float32)
+    onehot = np.eye(classes, dtype=np.float32)[y]
+    counts = np.bincount(y, minlength=classes).astype(np.float32)
+    weight = (n / (classes * np.maximum(counts, 1)))[y] if balanced else np.ones(n, dtype=np.float32)
+    weight = (weight / weight.sum()).astype(np.float32)
     for _ in range(steps):
         p = _softmax(x @ w + b)
         g = (p - onehot) * weight[:, None]
