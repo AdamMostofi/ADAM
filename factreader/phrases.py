@@ -35,9 +35,10 @@ _PATTERNS = {
     "gerund": re.compile(rf"G(?:{_NPX})?(?:P{_NPX})?"),                     # "evaluating arguments", "separating X from Y"
     "verb": re.compile(rf"R?V(?:P|R)?(?:{_NPX}|G{_NPX}?)"),                  # "starts with premises", "end with a conclusion"
     "adjective": re.compile(r"R?C?R?J(?:C?R?J)?"),                         # "true or false", "neither true nor false"
-    "clause": re.compile(rf"{_NPX}WM?R?V(?:R|V|J|C|P|D|N|G){{0,6}}"),      # "sentence that can be true or false"
+    "clause": re.compile(rf"{_NPX}WM?R?V(?:R|V|J|C|P|D|N|G){{0,6}}(?<![CPD])"),  # "sentence that can be true or false"
 }
 _MAX_LEN = 14
+_INDICATOR_WORDS = {"since", "because", "so", "if", "although", "unless", "whereas", "given"}  # tagged IN, yet terms
 _QUOTED = re.compile(r"[‘“'\"]([^’”'\"]{1,120})[’”'\"]")
 
 
@@ -67,7 +68,7 @@ def phrases(text: str, tokens: list[Token], tags: list[str], offset: int = 0) ->
             out[key] = Phrase(text[a:b], a, b, kind)
 
     for i, tok in enumerate(tokens):
-        if codes[i] != "X":
+        if codes[i] in "NJRGV" or (codes[i] == "P" and tok.text.lower() in _INDICATOR_WORDS):
             keep(tok.start, tok.end, "word")
         for j in range(i + 2, min(len(tokens), i + _MAX_LEN) + 1):
             span = codes[i:j]

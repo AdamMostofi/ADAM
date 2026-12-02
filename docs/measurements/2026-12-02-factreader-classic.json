@@ -1,0 +1,104 @@
+{
+ "date": "2026-12-02",
+ "reader": "factreader classic (MiniLM features + numpy logistic regression)",
+ "trained_on": "forall x ch.1, training half (35 sentences)",
+ "training": {
+  "train_rows": 2120,
+  "train_facts": 187,
+  "threshold": 0.85,
+  "cv_f1": {
+   "0.5": 0.114,
+   "0.6": 0.123,
+   "0.7": 0.136,
+   "0.8": 0.151,
+   "0.85": 0.16,
+   "0.9": 0.095,
+   "0.95": 0.103,
+   "0.98": 0.056
+  },
+  "train_seconds": 9.85
+ },
+ "results": {
+  "primer_test": {
+   "predictions": 21,
+   "gold": 27,
+   "matched": 3,
+   "precision": 0.143,
+   "recall": 0.111,
+   "f1": 0.125,
+   "loose_precision": 0.333,
+   "loose_recall": 0.259,
+   "loose_f1": 0.292,
+   "citation_accuracy": 0.667,
+   "trap_extractions": 0,
+   "recall_by_kind": {
+    "classification": "2/15",
+    "definition": "0/3",
+    "property": "1/9"
+   },
+   "review_minutes_per_accepted_fact": 0.74
+  },
+  "primer_test_cues": {
+   "predictions": 21,
+   "gold": 27,
+   "matched": 3,
+   "precision": 0.143,
+   "recall": 0.111,
+   "f1": 0.125,
+   "loose_precision": 0.333,
+   "loose_recall": 0.259,
+   "loose_f1": 0.292,
+   "citation_accuracy": 0.667,
+   "trap_extractions": 0,
+   "recall_by_kind": {
+    "classification": "3/15",
+    "definition": "0/3",
+    "property": "0/9"
+   },
+   "review_minutes_per_accepted_fact": 0.74
+  },
+  "seconds_per_page_features": 0.03,
+  "geb": {
+   "predictions": 60,
+   "gold": 27,
+   "matched": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "loose_precision": 0.05,
+   "loose_recall": 0.111,
+   "loose_f1": 0.069,
+   "citation_accuracy": null,
+   "trap_extractions": 5,
+   "recall_by_kind": {
+    "classification": "0/5",
+    "definition": "0/8",
+    "property": "0/9",
+    "rule": "0/5"
+   },
+   "review_minutes_per_accepted_fact": null
+  },
+  "geb_cues": {
+   "predictions": 60,
+   "gold": 27,
+   "matched": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "loose_precision": 0.05,
+   "loose_recall": 0.111,
+   "loose_f1": 0.069,
+   "citation_accuracy": null,
+   "trap_extractions": 5,
+   "recall_by_kind": {
+    "classification": "0/5",
+    "definition": "0/8",
+    "property": "0/9",
+    "rule": "0/5"
+   },
+   "review_minutes_per_accepted_fact": null
+  },
+  "peak_rss_mb": 468
+ },
+ "note": "GEB scores are numbers only; GEB text stays local."
+}

@@ -13,8 +13,8 @@ to its own repository.
 | Tokenise | Penn-style tokens, keeping character offsets | done |
 | Tag | averaged-perceptron part-of-speech tagger, using NLTK's weights | done |
 | Phrases | candidate terms: noun phrases, gerunds, verb phrases, adjectives, clauses, quotes, single words | done |
-| Sentence triage | cue words and kNN on sentence meaning | next |
-| Relation classifier | a tiny encoder (5–23 MB) labels phrase pairs with a relation, or "no fact" | next |
+| Pair classifier | phrase pairs → fact or not (logistic regression on MiniLM + hand features), relation by cue rules or a second classifier | first version |
+| Tiny trained encoder | a 5–23 MB encoder fine-tuned on pairs | next, needs more data |
 | Learn from review | approved and rejected facts become training data | later |
 
 ## The tagger's data
@@ -35,3 +35,16 @@ recall:
 
 The phrase stage gives about 26–29 candidates per sentence, takes about 0.013 s per page, and peaks at 60 MB of
 RAM, including Python itself.
+
+### The first pair classifier (2026-12-02)
+
+It was trained on the primer's training half: 35 sentences, about 25 distinct facts.
+
+| Test set | Matched (strict) | Precision | Recall | F1 | F1 ignoring the relation |
+|---|---|---|---|---|---|
+| forall x, held-out half (27 facts) | 3 | 0.14 | 0.11 | 0.13 | 0.29 |
+| GEB excerpt (27 facts) | 0 | 0.00 | 0.00 | 0.00 | 0.07 |
+
+- **Speed:** 0.03 s a page for features, against 28–90 s for the small language models.
+- **The bottleneck is training data, not the design.** The best decision threshold scored only F1 0.16 in
+  cross-validation on the training half, and cue-word relation rules scored the same as the learned relations.
