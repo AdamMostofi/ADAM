@@ -34,7 +34,8 @@ def load_tokenizer(base: str):
 
         wp = BertWordPieceTokenizer(hf_hub_download(base, "vocab.txt"), lowercase=True)
         return PreTrainedTokenizerFast(tokenizer_object=wp._tokenizer, unk_token="[UNK]", pad_token="[PAD]",
-                                       cls_token="[CLS]", sep_token="[SEP]", mask_token="[MASK]")
+                                       cls_token="[CLS]", sep_token="[SEP]", mask_token="[MASK]",
+                                       model_input_names=["input_ids", "token_type_ids", "attention_mask"])
 
 
 def main():
@@ -50,6 +51,7 @@ def main():
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--lr", type=float, default=5e-5)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--export-only", action="store_true", help="export OUT_DIR/hf (saved by an earlier run) again")
     args = ap.parse_args()
     random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -68,6 +70,12 @@ def main():
     print(json.dumps({"train": len(train), "val": len(val), "labels": counts, "device": device}, default=dict))
 
     tok = load_tokenizer(args.base)
+    if args.export_only:
+        report = out / "train-report.json"
+        prev = json.loads(report.read_text()) if report.exists() else {}
+        model = BertForSequenceClassification.from_pretrained(out / "hf")
+        export(model, tok, out, val, prev.get("epochs", []), counts, args.base)
+        return
     kw = dict(num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id={lab: i for i, lab in enumerate(LABELS)})
     try:
         model = AutoModelForSequenceClassification.from_pretrained(args.base, **kw)
@@ -126,9 +134,19 @@ def main():
         history.append(report)
         print(json.dumps(report))
 
-    # Export: fp32 ONNX, then dynamic int8 quantisation for the laptop.
+    # Keep the trained weights first, so a failed export never costs a training run (--export-only reuses them).
+    model.save_pretrained(out / "hf")
+    export(model, tok, out, val, history, counts, args.base)
+
+
+def export(model, tok, out, val, history, counts, base):
+    """fp32 ONNX, then dynamic int8 quantisation for the laptop, then a check that the int8 file still agrees."""
+    import numpy as np
+    import torch
+
     model.eval().to("cpu")
     dummy = tok(["@ a @ is # b #"], return_tensors="pt")
+    dummy["token_type_ids"] = torch.zeros_like(dummy["input_ids"])   # one segment only: always zeros
     fp32 = out / "model-fp32.onnx"
     torch.onnx.export(model, (dummy["input_ids"], dummy["attention_mask"], dummy["token_type_ids"]), str(fp32),
                       input_names=["input_ids", "attention_mask", "token_type_ids"], output_names=["logits"],
@@ -145,10 +163,12 @@ def main():
     sess = ort.InferenceSession(str(out / "model.onnx"), providers=["CPUExecutionProvider"])
     sample = val[:500]
     enc = tok([r["text"] for r in sample], truncation=True, max_length=MAX_TOKENS, padding=True, return_tensors="np")
-    logits = sess.run(None, {k: enc[k].astype(np.int64) for k in ["input_ids", "attention_mask", "token_type_ids"]})[0]
+    feeds = {"input_ids": enc["input_ids"].astype(np.int64), "attention_mask": enc["attention_mask"].astype(np.int64)}
+    feeds["token_type_ids"] = np.zeros_like(feeds["input_ids"])
+    logits = sess.run(None, feeds)[0]
     agree = float((logits.argmax(1) == np.array([LABELS.index(r["label"]) for r in sample])).mean())
     size_mb = (out / "model.onnx").stat().st_size / 1e6
-    (out / "train-report.json").write_text(json.dumps({"base": args.base, "epochs": history, "labels": counts,
+    (out / "train-report.json").write_text(json.dumps({"base": base, "epochs": history, "labels": counts,
                                                       "int8_val_accuracy": round(agree, 3),
                                                       "model_mb": round(size_mb, 1)}, indent=1, default=dict))
     print(json.dumps({"int8_val_accuracy": round(agree, 3), "model_mb": round(size_mb, 1)}))
