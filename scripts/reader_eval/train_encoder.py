@@ -40,7 +40,7 @@ def load_tokenizer(base: str):
 def main():
     import numpy as np
     import torch
-    from transformers import AutoModelForSequenceClassification
+    from transformers import AutoModelForSequenceClassification, BertForSequenceClassification
 
     ap = argparse.ArgumentParser()
     ap.add_argument("pairs")
@@ -68,9 +68,13 @@ def main():
     print(json.dumps({"train": len(train), "val": len(val), "labels": counts, "device": device}, default=dict))
 
     tok = load_tokenizer(args.base)
-    model = AutoModelForSequenceClassification.from_pretrained(
-        args.base, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)),
-        label2id={lab: i for i, lab in enumerate(LABELS)}).to(device)
+    kw = dict(num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id={lab: i for i, lab in enumerate(LABELS)})
+    try:
+        model = AutoModelForSequenceClassification.from_pretrained(args.base, **kw)
+    except ValueError:
+        # Old checkpoints such as prajjwal1/bert-mini have no model_type in config.json; they are plain BERT.
+        model = BertForSequenceClassification.from_pretrained(args.base, **kw)
+    model = model.to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     steps = args.epochs * ((len(train) + args.batch - 1) // args.batch)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=args.lr, total_steps=steps, pct_start=0.1)
