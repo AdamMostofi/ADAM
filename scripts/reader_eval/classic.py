@@ -143,9 +143,12 @@ def training_rows(doc, idx):
 def predict(doc, idx, clf, threshold, cues=False):
     preds = []
     for i in idx:
-        if doc.x[i] is None:
+        if not doc.pairs[i]:
             continue
-        p_fact, fams = clf.predict(doc.x[i])
+        if hasattr(clf, "probabilities"):                      # the trained encoder reads marked sentences
+            p_fact, fams = clf.predict(doc.pairs[i], doc.text)
+        else:
+            p_fact, fams = clf.predict(doc.x[i])
         items = [(p, pair, fam, None) for p, pair, fam in zip(p_fact, doc.pairs[i], fams) if p >= threshold]
 
         def clash(u, v):
@@ -190,26 +193,41 @@ def main():
     ap.add_argument("--extra-without", type=int, default=500)
     ap.add_argument("--extra-neg", type=int, default=8)
     ap.add_argument("--load", help="score with a model saved by an earlier --out run instead of training")
+    ap.add_argument("--encoder", help="score a trained encoder folder (model.onnx, tokenizer.json, labels.json)")
     ap.add_argument("--threads", type=int, help="onnxruntime threads (default: all cores)")
     args = ap.parse_args()
 
-    from factreader.embed import MiniLM
-    enc = MiniLM(threads=args.threads)
+    if args.encoder:
+        enc = None
+    else:
+        from factreader.embed import MiniLM
+        enc = MiniLM(threads=args.threads)
     tagger = PerceptronTagger()
 
-    for path in ([] if args.load else args.extra):
+    for path in ([] if (args.load or args.encoder) else args.extra):
         t = time.perf_counter()
         ex, ey, matched = extra_rows(path, tagger, enc.embed, args.extra_with, args.extra_without, args.extra_neg)
         EXTRA.append((ex, ey))
         print(json.dumps({"extra": Path(path).name, "rows": len(ey), "fact_rows": sum(v is not None for v in ey),
                           "sentences_with_a_matched_fact": matched, "seconds": round(time.perf_counter() - t)}))
     t0 = time.perf_counter()
-    primer = Doc(PRIMER, tagger, enc.embed)
+    primer = Doc(PRIMER, tagger, enc.embed if enc else None)
     t_feat = time.perf_counter() - t0
     train = list(range(0, len(primer.spans), 2))     # the same alternating split as split.py
     test = list(range(1, len(primer.spans), 2))
 
-    if args.load:
+    if args.encoder:
+        from factreader.encoder import PairEncoder
+        clf = all_train = PairEncoder(args.encoder, threads=args.threads)
+        grid = [0.3, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99]
+        tg = restrict(primer.gold, [primer.spans[i] for i in train])
+        f1 = {t: score(predict(primer, train, clf, t), tg, REVIEW_SECONDS)["f1"] for t in grid}
+        threshold = max(grid, key=lambda t: (f1[t], t))
+        curve = {t: score(predict(primer, test, clf, t), restrict(primer.gold, [primer.spans[i] for i in test]),
+                          REVIEW_SECONDS)["f1"] for t in grid}
+        print(json.dumps({"encoder": args.encoder, "threshold_from_training_half": threshold, "train_half_f1": f1,
+                          "held_out_f1_by_threshold": curve}))
+    elif args.load:
         meta = json.loads((Path(args.load) / "classic-meta.json").read_text())
         threshold = meta["threshold"]
         clf = PairClassifier.load(Path(args.load) / "classic-model.npz")
@@ -234,8 +252,12 @@ def main():
     results["primer_test_cues"] = score(preds_cue, test_gold, REVIEW_SECONDS)
     pages = sum(b - a for a, b in (primer.spans[i] for i in range(len(primer.spans)))) / 2000
     results["seconds_per_page_features"] = round(t_feat / pages, 3)
+    if args.encoder:
+        t2 = time.perf_counter()
+        predict(primer, list(range(len(primer.spans))), clf, threshold)
+        results["seconds_per_page_encoder"] = round((time.perf_counter() - t2) / pages, 3)
     if args.geb:
-        geb = Doc(args.geb, tagger, enc.embed, cache=False)
+        geb = Doc(args.geb, tagger, enc.embed if enc else None, cache=False)
         geb_preds = predict(geb, list(range(len(geb.spans))), all_train, threshold)
         results["geb"] = score(geb_preds, geb.gold, REVIEW_SECONDS)
         results["geb_cues"] = score(predict(geb, list(range(len(geb.spans))), all_train, threshold, cues=True),
@@ -247,7 +269,7 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         (out / "classic-primer-test.json").write_text(json.dumps({"reader": "classic", "predictions": preds},
                                                                  ensure_ascii=False, indent=1))
-        if not args.load:
+        if not args.load and not args.encoder:
             clf.save(out / "classic-model.npz")
             all_train.save(out / "classic-model-all.npz")
             (out / "classic-meta.json").write_text(json.dumps({"threshold": threshold, "extra": args.extra,
