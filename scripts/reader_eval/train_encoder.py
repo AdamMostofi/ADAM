@@ -21,10 +21,26 @@ sys.path.insert(0, str(ROOT))
 from factreader.encoder import LABELS, MAX_TOKENS  # noqa: E402
 
 
+def load_tokenizer(base: str):
+    """A fast tokenizer for `base`. Some small checkpoints (prajjwal1/bert-mini) ship only vocab.txt, which newer
+    transformers can't turn into a tokenizer on their own, so build the standard uncased BERT WordPiece one from it."""
+    from transformers import AutoTokenizer, PreTrainedTokenizerFast
+
+    try:
+        return AutoTokenizer.from_pretrained(base)
+    except (ValueError, OSError):
+        from huggingface_hub import hf_hub_download
+        from tokenizers import BertWordPieceTokenizer
+
+        wp = BertWordPieceTokenizer(hf_hub_download(base, "vocab.txt"), lowercase=True)
+        return PreTrainedTokenizerFast(tokenizer_object=wp._tokenizer, unk_token="[UNK]", pad_token="[PAD]",
+                                       cls_token="[CLS]", sep_token="[SEP]", mask_token="[MASK]")
+
+
 def main():
     import numpy as np
     import torch
-    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+    from transformers import AutoModelForSequenceClassification
 
     ap = argparse.ArgumentParser()
     ap.add_argument("pairs")
@@ -51,7 +67,7 @@ def main():
     cw = (cw / cw.mean()).to(device)
     print(json.dumps({"train": len(train), "val": len(val), "labels": counts, "device": device}, default=dict))
 
-    tok = AutoTokenizer.from_pretrained(args.base)
+    tok = load_tokenizer(args.base)
     model = AutoModelForSequenceClassification.from_pretrained(
         args.base, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)),
         label2id={lab: i for i, lab in enumerate(LABELS)}).to(device)
