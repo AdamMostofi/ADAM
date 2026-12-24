@@ -73,6 +73,8 @@ and object each overlap the approved ones by at least half (token F1 ≥ 0.5) an
 
 | Judge | Trained on | Test set | Guesses | Correct | Precision | Recall | F1 | F1, ignoring the relation |
 |---|---|---|---|---|---|---|---|---|
+| Baseline: spaCy rules, 2026-12-01 | nothing | forall x, held-out half (27 facts) | 22 | 4 | 0.18 | 0.15 | 0.16 | 0.20 |
+| | | GEB excerpt (27 facts) | 34 | 0 | 0.00 | 0.00 | 0.00 | 0.07 |
 | Classifier, 2026-12-02 | forall x only | forall x, held-out half (27 facts) | 21 | 3 | 0.14 | 0.11 | 0.13 | 0.29 |
 | | | GEB excerpt (27 facts) | 60 | 0 | 0.00 | 0.00 | 0.00 | 0.07 |
 | Classifier, 2026-12-07 | plus DEFT and FewRel | forall x, held-out half | 57 | 3 | 0.05 | 0.11 | 0.07 | 0.14 |
@@ -82,7 +84,8 @@ and object each overlap the approved ones by at least half (token F1 ≥ 0.5) an
 - **More data didn't fix the classifier.** The public datasets outweighed the textbook's examples and pushed most
   guesses towards "defined as". For the encoder, each dataset is capped and the approved facts weigh 50 times more.
 - **These test sets are small.** With 27 facts each, one fact moves recall by about 4 points.
-- **Raw numbers:** [2026-12-02](../docs/measurements/2026-12-02-factreader-classic.json) and
+- **Raw numbers:** [2026-12-01](../docs/measurements/2026-12-01-reader-comparison.json),
+  [2026-12-02](../docs/measurements/2026-12-02-factreader-classic.json) and
   [2026-12-07](../docs/measurements/2026-12-07-factreader-colab.json).
 
 ### The ceiling

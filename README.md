@@ -154,12 +154,13 @@ trained on:
 
 | Version | Logic textbook, F1 | *Gödel, Escher, Bach* excerpt, F1 |
 |---|---|---|
+| For comparison: hand-written rules on spaCy | 0.16 | 0.00 |
 | Small classifier, trained on half a textbook chapter | 0.13 | 0.00 |
 | The same classifier, with public datasets added | 0.07 | 0.05 |
 | Tiny encoder (BERT-mini), trained on Colab | not scored yet | not scored yet |
 
-F1 combines how many facts were found with how many guesses were right; 1.0 is perfect. The best earlier attempt,
-hand-written rules on spaCy, scored 0.18 on the whole textbook chapter, so it isn't a like-for-like comparison.
+F1 combines how many facts were found with how many guesses were right; 1.0 is perfect. So
+far, factreader hasn't beaten simple rules on the textbook.
 
 - **How it works, how to train it, dataset licences and full results:** [factreader/README.md](factreader/README.md).
 - **What comes next** (several reading passes, and trust scores instead of approving every fact):
