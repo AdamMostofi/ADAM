@@ -1,0 +1,534 @@
+{
+ "source": "forallx-ch1.md",
+ "about": "Draft gold claims for Stage 5.1 (#38), drafted by Claude from forall x: Calgary, chapter 1 (CC BY 4.0), to be checked one by one by the owner (DD.2). 'quote' is the exact text that supports the claim; the script turns it into character offsets.",
+ "relations": [
+  "is_a",
+  "is",
+  "not_is_a",
+  "not_is",
+  "has",
+  "defined_as",
+  "means",
+  "other"
+ ],
+ "claims": [
+  {
+   "id": "c01",
+   "subject": "logic",
+   "relation": "other",
+   "relation_text": "is used here for",
+   "object": "evaluating arguments",
+   "quote": "What we will be focusing on here is its use in evaluating arguments",
+   "start": 63,
+   "end": 130
+  },
+  {
+   "id": "c02",
+   "subject": "logic",
+   "relation": "other",
+   "relation_text": "is not concerned with",
+   "object": "teeth-gnashing and hair-pulling",
+   "quote": "Logic is not concerned with such teeth-gnashing and hair-pulling",
+   "start": 369,
+   "end": 433
+  },
+  {
+   "id": "c03",
+   "subject": "shouting match",
+   "relation": "not_is_a",
+   "relation_text": "is not",
+   "object": "argument",
+   "quote": "They are not arguments, in our sense",
+   "start": 435,
+   "end": 471
+  },
+  {
+   "id": "c04",
+   "subject": "shouting match",
+   "relation": "is_a",
+   "relation_text": "is just",
+   "object": "disagreement",
+   "quote": "they are just disagreements",
+   "start": 473,
+   "end": 500
+  },
+  {
+   "id": "c05",
+   "subject": "three dots",
+   "relation": "means",
+   "relation_text": "are read",
+   "object": "therefore",
+   "quote": "The three dots on the third line of the argument are read ‘therefore.’",
+   "start": 699,
+   "end": 769
+  },
+  {
+   "id": "c06",
+   "subject": "final sentence",
+   "relation": "other",
+   "relation_text": "expresses",
+   "object": "conclusion of the argument",
+   "quote": "They indicate that the final sentence expresses the conclusion of the argument.",
+   "start": 770,
+   "end": 849
+  },
+  {
+   "id": "c07",
+   "subject": "sentences before the conclusion",
+   "relation": "is_a",
+   "relation_text": "are",
+   "object": "premises of the argument",
+   "quote": "The two sentences before that are the premises of the argument.",
+   "start": 850,
+   "end": 913
+  },
+  {
+   "id": "c08",
+   "subject": "valid argument",
+   "relation": "defined_as",
+   "relation_text": "is one where",
+   "object": "the conclusion follows from the premises",
+   "quote": "you think the conclusion follows from the premises—that the argument, as we will say, is valid",
+   "start": 947,
+   "end": 1041
+  },
+  {
+   "id": "c09",
+   "subject": "logicians",
+   "relation": "other",
+   "relation_text": "are interested in",
+   "object": "arguments",
+   "quote": "This is the sort of thing that logicians are interested in.",
+   "start": 1117,
+   "end": 1176
+  },
+  {
+   "id": "c10",
+   "subject": "argument",
+   "relation": "defined_as",
+   "relation_text": "is",
+   "object": "any collection of premises, together with a conclusion",
+   "quote": "an argument is any collection of premises, together with a conclusion",
+   "start": 1194,
+   "end": 1263
+  },
+  {
+   "id": "c11",
+   "subject": "single sentence",
+   "relation": "other",
+   "relation_text": "can contain",
+   "object": "complete argument",
+   "quote": "a single sentence can contain a complete argument",
+   "start": 1784,
+   "end": 1833
+  },
+  {
+   "id": "c12",
+   "subject": "many arguments",
+   "relation": "other",
+   "relation_text": "start with",
+   "object": "premises",
+   "quote": "Many arguments start with premises, and end with a conclusion, but not all of them.",
+   "start": 1958,
+   "end": 2041
+  },
+  {
+   "id": "c13",
+   "subject": "many arguments",
+   "relation": "other",
+   "relation_text": "end with",
+   "object": "conclusion",
+   "quote": "Many arguments start with premises, and end with a conclusion, but not all of them.",
+   "start": 1958,
+   "end": 2041
+  },
+  {
+   "id": "c14",
+   "subject": "analysing an argument",
+   "relation": "other",
+   "relation_text": "starts with",
+   "object": "separating the conclusion from the premises",
+   "quote": "So the first thing to do is to separate out the conclusion from the premises.",
+   "start": 2561,
+   "end": 2638
+  },
+  {
+   "id": "c15",
+   "subject": "so",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "conclusion indicator word",
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770
+  },
+  {
+   "id": "c16",
+   "subject": "therefore",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "conclusion indicator word",
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770
+  },
+  {
+   "id": "c17",
+   "subject": "hence",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "conclusion indicator word",
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770
+  },
+  {
+   "id": "c18",
+   "subject": "thus",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "conclusion indicator word",
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770
+  },
+  {
+   "id": "c19",
+   "subject": "accordingly",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "conclusion indicator word",
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770
+  },
+  {
+   "id": "c20",
+   "subject": "consequently",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "conclusion indicator word",
+   "quote": "so, therefore, hence, thus, accordingly, consequently",
+   "start": 2717,
+   "end": 2770
+  },
+  {
+   "id": "c21",
+   "subject": "since",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "premise indicator word",
+   "quote": "since, because, given that",
+   "start": 2992,
+   "end": 3018
+  },
+  {
+   "id": "c22",
+   "subject": "because",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "premise indicator word",
+   "quote": "since, because, given that",
+   "start": 2992,
+   "end": 3018
+  },
+  {
+   "id": "c23",
+   "subject": "given that",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "premise indicator word",
+   "quote": "since, because, given that",
+   "start": 2992,
+   "end": 3018
+  },
+  {
+   "id": "c24",
+   "subject": "analysing an argument",
+   "relation": "other",
+   "relation_text": "has no substitute for",
+   "object": "a good nose",
+   "quote": "But in analysing an argument, there is no substitute for a good nose.",
+   "start": 3020,
+   "end": 3089
+  },
+  {
+   "id": "c25",
+   "subject": "argument",
+   "relation": "defined_as",
+   "relation_text": "can be defined as",
+   "object": "a series of sentences",
+   "quote": "we can define an argument as a series of sentences",
+   "start": 3130,
+   "end": 3180
+  },
+  {
+   "id": "c26",
+   "subject": "sentences at the beginning of the series",
+   "relation": "is_a",
+   "relation_text": "are",
+   "object": "premises",
+   "quote": "The sentences at the beginning of the series are premises.",
+   "start": 3182,
+   "end": 3240
+  },
+  {
+   "id": "c27",
+   "subject": "final sentence in the series",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "conclusion",
+   "quote": "The final sentence in the series is the conclusion.",
+   "start": 3241,
+   "end": 3292
+  },
+  {
+   "id": "c28",
+   "subject": "true premises in a good argument",
+   "relation": "other",
+   "relation_text": "give",
+   "object": "a reason to accept the conclusion",
+   "quote": "If the premises are true and the argument is a good one, then you have a reason to accept the conclusion.",
+   "start": 3293,
+   "end": 3398
+  },
+  {
+   "id": "c29",
+   "subject": "logic",
+   "relation": "other",
+   "relation_text": "is only interested in",
+   "object": "sentences that can be true or false",
+   "quote": "In logic, we are only interested in sentences that can figure as a premise or conclusion of an argument, i.e., sentences that can be true or false.",
+   "start": 3400,
+   "end": 3547
+  },
+  {
+   "id": "c30",
+   "subject": "sentence",
+   "relation": "defined_as",
+   "relation_text": "is",
+   "object": "a sentence that can be true or false",
+   "quote": "define a sentence as a sentence that can be true or false",
+   "start": 3609,
+   "end": 3666
+  },
+  {
+   "id": "c31",
+   "subject": "sentence with unknown truth",
+   "relation": "other",
+   "relation_text": "can still be part of",
+   "object": "an argument",
+   "quote": "a sentence is not disqualified from being part of an argument because we don’t know if it is true or false",
+   "start": 4069,
+   "end": 4175
+  },
+  {
+   "id": "c32",
+   "subject": "sentence that could be true or false",
+   "relation": "other",
+   "relation_text": "can play the role of",
+   "object": "premise or conclusion",
+   "quote": "If it is the kind of sentence that could be true or false it can play the role of premise or conclusion.",
+   "start": 4233,
+   "end": 4337
+  },
+  {
+   "id": "c33",
+   "subject": "‘Are you sleepy yet?’",
+   "relation": "is_a",
+   "relation_text": "counts in grammar as",
+   "object": "interrogative sentence",
+   "quote": "In a grammar class, ‘Are you sleepy yet?’ would count as an interrogative sentence.",
+   "start": 4491,
+   "end": 4574
+  },
+  {
+   "id": "c34",
+   "subject": "question",
+   "relation": "is",
+   "relation_text": "is",
+   "object": "neither true nor false",
+   "quote": "the question itself is neither true nor false",
+   "start": 4627,
+   "end": 4672
+  },
+  {
+   "id": "c35",
+   "subject": "question",
+   "relation": "not_is_a",
+   "relation_text": "does not count as",
+   "object": "sentence in logic",
+   "quote": "questions will not count as sentences in logic",
+   "start": 4691,
+   "end": 4737
+  },
+  {
+   "id": "c36",
+   "subject": "answer",
+   "relation": "is_a",
+   "relation_text": "counts as",
+   "object": "sentence",
+   "quote": "Generally, questions will not count as sentences, but answers will.",
+   "start": 4867,
+   "end": 4934
+  },
+  {
+   "id": "c37",
+   "subject": "‘What is this course about?’",
+   "relation": "not_is_a",
+   "relation_text": "is not",
+   "object": "sentence",
+   "quote": "‘What is this course about?’ is not a sentence (in our sense).",
+   "start": 4936,
+   "end": 4998
+  },
+  {
+   "id": "c38",
+   "subject": "‘No one knows what this course is about’",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "sentence",
+   "quote": "‘No one knows what this course is about’ is a sentence.",
+   "start": 4999,
+   "end": 5054
+  },
+  {
+   "id": "c39",
+   "subject": "command",
+   "relation": "other",
+   "relation_text": "is often phrased as",
+   "object": "imperative",
+   "quote": "Commands are often phrased as imperatives",
+   "start": 5073,
+   "end": 5114
+  },
+  {
+   "id": "c40",
+   "subject": "command",
+   "relation": "is",
+   "relation_text": "is",
+   "object": "neither true nor false",
+   "quote": "the command is neither true nor false",
+   "start": 5295,
+   "end": 5332
+  },
+  {
+   "id": "c41",
+   "subject": "command",
+   "relation": "other",
+   "relation_text": "is not always phrased as",
+   "object": "imperative",
+   "quote": "commands are not always phrased as imperatives",
+   "start": 5354,
+   "end": 5400
+  },
+  {
+   "id": "c42",
+   "subject": "‘You will respect my authority’",
+   "relation": "is_a",
+   "relation_text": "counts as",
+   "object": "sentence",
+   "quote": "‘You will respect my authority’ is either true or false—either you will or you will not—and so it counts as a sentence in the logical sense.",
+   "start": 5402,
+   "end": 5542
+  },
+  {
+   "id": "c43",
+   "subject": "‘Wake up!’",
+   "relation": "is_a",
+   "relation_text": "counts in grammar as",
+   "object": "imperative sentence",
+   "quote": "Commands are often phrased as imperatives like ‘Wake up!’, ‘Sit up straight’, and so on. In a grammar class, these would count as imperative sentences.",
+   "start": 5073,
+   "end": 5224
+  },
+  {
+   "id": "c44",
+   "subject": "‘Ouch!’",
+   "relation": "other",
+   "relation_text": "is sometimes called",
+   "object": "exclamatory sentence",
+   "quote": "‘Ouch!’ is sometimes called an exclamatory sentence",
+   "start": 5562,
+   "end": 5613
+  },
+  {
+   "id": "c45",
+   "subject": "‘Ouch!’",
+   "relation": "is",
+   "relation_text": "is",
+   "object": "neither true nor false",
+   "quote": "‘Ouch!’ is sometimes called an exclamatory sentence, but it is neither true nor false.",
+   "start": 5562,
+   "end": 5648
+  },
+  {
+   "id": "c46",
+   "subject": "‘Ouch, I hurt my toe!’",
+   "relation": "means",
+   "relation_text": "means the same as",
+   "object": "‘I hurt my toe.’",
+   "quote": "We will treat ‘Ouch, I hurt my toe!’ as meaning the same thing as ‘I hurt my toe.’",
+   "start": 5649,
+   "end": 5731
+  },
+  {
+   "id": "c47",
+   "subject": "‘ouch’",
+   "relation": "other",
+   "relation_text": "does not add",
+   "object": "anything that could be true or false",
+   "quote": "The ‘ouch’ does not add anything that could be true or false.",
+   "start": 5732,
+   "end": 5793
+  },
+  {
+   "id": "c48",
+   "subject": "‘I am not sleepy.’",
+   "relation": "is_a",
+   "relation_text": "is",
+   "object": "sentence",
+   "quote": "‘I am not sleepy.’ This is either true or false, and so it is a sentence in the logical sense.",
+   "start": 4772,
+   "end": 4866
+  }
+ ],
+ "not_claims": [
+  {
+   "quote": "Either the butler or the gardener did it.",
+   "why": "an example premise, not something the book asserts",
+   "start": 572,
+   "end": 613
+  },
+  {
+   "quote": "The butler didn’t do it.",
+   "why": "an example premise",
+   "start": 615,
+   "end": 639
+  },
+  {
+   "quote": "The butler has an alibi; so they cannot have done it.",
+   "why": "an example argument",
+   "start": 1846,
+   "end": 1899
+  },
+  {
+   "quote": "‘Rudolf Carnap was born in Ronsdorf’",
+   "why": "quoted as an example of a sentence",
+   "start": 3868,
+   "end": 3904
+  },
+  {
+   "quote": "‘Simone de Beauvoir liked taking walks’",
+   "why": "quoted as an example of a sentence",
+   "start": 3908,
+   "end": 3947
+  },
+  {
+   "quote": "‘Rhubarb is tasty’",
+   "why": "quoted as an example of an opinion",
+   "start": 4033,
+   "end": 4051
+  }
+ ]
+}

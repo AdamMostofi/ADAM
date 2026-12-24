@@ -19,11 +19,15 @@ Runtime inference stays on the machine, and nothing calls a cloud service.
 *Every conclusion ADAM draws can be walked back, step by step, to the facts
 it was given and where they came from.*
 
-The repository also holds a second, standalone product: the
-**[memory engine](#memory-engine)** (`packages/agent-memory/`). It is a lossless,
-tree-structured memory for long-running AI agents, with coding as the main
-use case. It is being built in Phase 2, never imports ADAM, and will become
-ADAM's memory in Phase 4.
+Two related pieces can stand on their own:
+- **[Yewtree](#memory-engine)**, the memory engine. It was built here and is now a separate project; ADAM
+  installs a pinned release of it.
+- **[factreader](#factreader-experimental)**, an experimental low-memory reader that turns text into candidate
+  facts. It lives in `factreader/`, and **ADAM doesn't use it yet**.
+
+**Where the project is:** Phases 1–4 are done. Phase 5, reading a real book, has started with Stage 5.1.
+The [system map](docs/system-map.html) shows the architecture in plain language (download it and open it in a
+browser).
 
 This README describes what runs today. Each capability below points to the
 test that shows it; anything without a test is listed under
@@ -80,8 +84,8 @@ python -m interface.web.app             # web UI on http://localhost:7860
 | Memory budget: 400 MB while idle or chatting, measured | [memory-budget.md](docs/design/memory-budget.md) | `tests/unit/test_memory_probe.py` |
 | Tests can't touch the real stores, and the stores can be backed up, audited and reset | `tests/store_guard.py`, `scripts/` | `tests/unit/test_store_guard.py`, `tests/integration/test_reset_store.py` |
 
-CI runs the whole suite on Python 3.10 and 3.12, plus the memory engine's own
-suite in an environment without ADAM.
+CI runs everything in `tests/` on Python 3.10 and 3.12. Yewtree's own suite runs in its repository, and
+factreader's tests are run by hand for now.
 
 ### What it does not do yet
 
@@ -105,12 +109,12 @@ suite in an environment without ADAM.
   a half times as long as in the original SQLite store, and the store is about six
   times larger on disk; reads are faster. The figures are in
   [storage-contract.md](docs/design/storage-contract.md).
-- **The source library is command-line only, Markdown only, and not used
-  in answers yet.** Sources are ingested and searched from the command
-  line ([source-library.md](docs/design/source-library.md)); answering
-  only from passages is Stage 4.3. Its search index keeps passage text
-  unencrypted on disk. Skills and traces have a place in the store but no
-  users yet; learned skills are still files in `skills/`.
+- **ADAM can't learn facts from a book yet.** It can quote a book's passages, with citations, but turning them
+  into facts is Phase 5. The first readers tested score too low to use ([factreader](#factreader-experimental)).
+- **Sources are added from the command line, as Markdown only**
+  ([source-library.md](docs/design/source-library.md)). More formats are Stage 5.4. The search index keeps
+  passage text unencrypted on disk.
+- **Learned skills are still files** in `skills/`, although the store has a place for them.
 
 ---
 
@@ -139,6 +143,33 @@ Design documents (they stay here, as the record of how it was designed):
 |---|---|---|
 | ADAM uses the released engine: the pinned version installs, imports, and stores and verifies a record | `pyproject.toml` | `tests/unit/test_memory_engine_release.py` |
 
+## factreader (experimental)
+
+factreader reads plain text into candidate facts (subject, relation, object) on an ordinary CPU. It **chooses**
+instead of generating: it finds the phrases in a sentence, pairs them, and a small model decides which pairs are
+facts. It can therefore only pick terms that are really in the text.
+
+**It isn't good enough to use yet.** These are its scores on facts the owner approved, using text it never
+trained on:
+
+| Version | Logic textbook, F1 | *Gödel, Escher, Bach* excerpt, F1 |
+|---|---|---|
+| For comparison: hand-written rules on spaCy | 0.16 | 0.00 |
+| Small classifier, trained on half a textbook chapter | 0.13 | 0.00 |
+| The same classifier, with public datasets added | 0.07 | 0.05 |
+| Tiny encoder (BERT-mini), trained on Colab | not scored yet | not scored yet |
+
+F1 combines how many facts were found with how many guesses were right; 1.0 is perfect. So
+far, factreader hasn't beaten simple rules on the textbook.
+
+- **How it works, how to train it, dataset licences and full results:** [factreader/README.md](factreader/README.md).
+- **What comes next** (several reading passes, and trust scores instead of approving every fact):
+  [the plan](docs/research/2026-12-07-reader-data-and-passes.md).
+- **Training** runs in the free Google Colab notebooks in [`colab/`](colab/), on public text only. Private books
+  are read and scored on the owner's machine.
+
+---
+
 ## Planned
 
 The single order of work is [docs/ROADMAP.md](docs/ROADMAP.md): 10 phases and
@@ -146,11 +177,11 @@ The single order of work is [docs/ROADMAP.md](docs/ROADMAP.md): 10 phases and
 
 | Phase | Adds |
 |---|---|
-| 1 — Repair the Floor | The kernel and docs work listed above (Stages 1.1–1.8). |
-| 2 — Forge the Memory Engine | The [memory engine](#memory-engine). Complete (Stages 2.1–2.11). |
-| 3 — Carry the Memory | Plugins for Claude Code (3.1, built), OpenCode, Pi and others; a benchmark that decides whether to continue; a standalone release. |
-| 4 — The Citation Rite | ADAM's storage moved onto the memory engine, Markdown sources with exact passages, answers only from evidence, the EQ revisit, citations in chat, and a thought trace. |
-| 5 — The Book Study | Reading a real book into reviewed claims, measured against plain search, and a learning loop connected to chat. |
+| 1 — Repair the Floor | **Done.** The kernel and docs work listed above (Stages 1.1–1.8). |
+| 2 — Forge the Memory Engine | **Done.** The [memory engine](#memory-engine) (Stages 2.1–2.11). |
+| 3 — Carry the Memory | **Done.** Plugins for coding agents and a standalone release, Yewtree. The planned benchmark (3.2) couldn't be run, so the engine's benefit to agents is unmeasured. |
+| 4 — The Citation Rite | **Done.** ADAM's storage moved onto the memory engine, Markdown sources with exact passages, answers only from evidence, the EQ revisit, citations in chat, and a thought trace. |
+| 5 — The Book Study | **In progress (Stage 5.1).** Reading a real book into reviewed claims, measured against plain search, and a learning loop connected to chat. |
 | 6 — The Ontology Web | A shared vocabulary, concept hierarchies across sources, and checked analogies. |
 | 7 — The Tool Rites | Audited, approval-gated tools. |
 | 8 — The Imperial Console | Reviewing sources, claims, traces and tool approvals in the console. |
@@ -166,7 +197,8 @@ The single order of work is [docs/ROADMAP.md](docs/ROADMAP.md): 10 phases and
 affect. The Mouth renders the answer.*
 
 - **Ear** — Cactus Needle extracts action, topic, sentiment and urgency, with a
-  keyword fallback when the model isn't available.
+  keyword fallback when the model isn't available. Its planned job is turning
+  requests into tool calls in Phase 7.
 - **Kernel** — 15 Layer 1 rules plus contradiction detection
   ([kernel-rules.md](docs/design/kernel-rules.md)).
   - **Inference:** semi-naive and term-indexed, independent of fact order.
@@ -411,17 +443,15 @@ ADAM/
 │   ├── mouth.py
 │   └── web/
 ├── scripts/                # backup, audit, reset, measurements
-├── packages/
-│   └── agent-memory/       # the standalone memory engine (own lockfile, tests and CI job)
-│       ├── src/agent_memory/
-│       └── tests/
-├── plugins/
-│   └── claude-code/        # the agent-memory plugin for Claude Code (Stage 3.1)
-├── .claude-plugin/         # marketplace.json: `claude plugin install agent-memory@adam`
+│   └── reader_eval/        # Stage 5.1: compare, train and score readers
+├── factreader/             # experimental reader, text to candidate facts; imports nothing from ADAM
+├── colab/                  # notebooks that train factreader's models on Google Colab
 ├── docs/
 │   ├── ROADMAP.md          # the order of work
 │   ├── DECISIONS.md        # every decision and where it lives
+│   ├── system-map.html     # the whole system in plain language
 │   ├── design/
+│   ├── research/           # reading notes and plans for Phase 5
 │   ├── measurements/
 │   └── diagrams/
 ├── tests/
@@ -435,15 +465,17 @@ ADAM/
 ## Tests
 
 ```bash
-uv run pytest -q                    # everything
+uv run pytest -q                    # everything in tests/
 uv run pytest -m "not slow" -q      # what CI runs first
-(cd packages/agent-memory && uv run pytest -q)   # the memory engine, on its own
+uv run pytest factreader/tests -q   # factreader, on its own
 ```
 
 ---
 
 ## Docs
 
+- [System map](docs/system-map.html) — the architecture, one chat turn, the roadmap and open items, in plain
+  language.
 - [Roadmap](docs/ROADMAP.md) — the single order of work.
 - [Decisions](docs/DECISIONS.md) — every recorded decision, its outcome, and
   where it lives.
@@ -458,13 +490,19 @@ uv run pytest -m "not slow" -q      # what CI runs first
   the [reconciler spike](docs/design/2026-11-13-reconciler-spike.md), and the
   [four-trees review](docs/design/2026-11-13-four-trees-review.md) that led to
   revision 3.
+- Sources and answers (Phase 4): [storage contract](docs/design/storage-contract.md),
+  [source library](docs/design/source-library.md), [evidence answers](docs/design/evidence-answers.md),
+  [thought trace](docs/design/thought-trace.md).
+- Reading books (Phase 5): [ways to read](docs/research/2026-12-01-reading-alternatives.md),
+  [prior art](docs/research/2026-12-01-classical-reader-prior-art.md),
+  [data and reading passes](docs/research/2026-12-07-reader-data-and-passes.md).
 - [OpenCog Hyperon analysis](docs/HYPERON_ANALYSIS.md),
   [thread safety](docs/design/thread-safety.md),
   [USB deployment](docs/design/usb-deployment.md),
   [agent clones](docs/design/agent-clones.md).
 - [Changelog](CHANGELOG.md); [early commit history](docs/COMMITS.md) (to V0.7).
 
-Every document in `docs/` starts with a status line: current, proposed,
+Every design document starts with a status line: current, proposed,
 superseded, or historical.
 
 ---

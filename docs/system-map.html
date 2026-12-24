@@ -318,8 +318,8 @@ const UPDATED = "2026-11-27";
 
 const NOW = [
   ["Just finished", "Phase 4 · The Citation Rite"],
-  ["Waiting for your merge", "This map’s update"],
-  ["Next", "Stage 5.1 · Test the Reader"],
+  ["Waiting for you", "Check 27 GEB facts"],
+  ["In progress", "Stage 5.1 · Test the Reader"],
   ["Tests", "828 passing"],
   ["Memory engine", "Yewtree 0.3.0"],
 ];
@@ -502,7 +502,10 @@ const PHASES = [
       "You chose: keep every trace; compress conversations beyond the last 5,000",
       "Fixed: loading one save from several threads at once"]]] },
   { n: 5, name: "The Book Study", goal: "Read a real book into reviewed claims, measure against plain search, and learn from chat.", stages: [
-    ["5.1", "Test the Reader", "next"], ["5.2", "Shape the Claim", "todo"], ["5.3", "Keep the Score", "todo"],
+    ["5.1", "Test the Reader", "wait", "In progress: can a small model read a book well enough?", [
+      "Answer key: 53 primer facts (you approved all), 27 GEB facts kept on your laptop",
+      "Readers: spaCy rules, Needle, Needle trained on half the key, NuExtract-tiny (398 MB)",
+      "Everything stays local; book text never leaves your laptop"]], ["5.2", "Shape the Claim", "todo"], ["5.3", "Keep the Score", "todo"],
     ["5.4", "Widen the Library", "todo"], ["5.5", "Extract and Review", "todo"], ["5.6", "Study and Reread", "todo"],
     ["5.7", "Close the Learning Loop", "todo"]] },
   { n: 6, name: "The Ontology Web", goal: "A shared vocabulary and concept hierarchies across sources.", stages: [
@@ -543,7 +546,8 @@ const OPEN = [
   ["Known limit", "Search index unencrypted", "adam_memory.passages.db holds paragraph text in plain SQLite."],
   ["Later", "CLI citations", "Citations show in the web chat only; the CLI waits."],
   ["Later", "Audit the engine store", "scripts/audit_store.py checks only the SQLite files; use EngineStore.verify() for now."],
-  ["Next", "Stage 5.1 · Test the Reader", "Measure whether claims can be pulled from a book well enough, before building on it."],
+  ["Your idea · Stage 5.4", "Convert every format with MarkItDown", "Microsoft’s open-source converter turns PDF, Word, PowerPoint, Excel, HTML, EPUB and more into Markdown, locally. Headings come through from formats that have them; from PDFs it gives plain text, so it gets measured in Stage 5.4 (#62) before adopting."],
+  ["Now", "Stage 5.1 · Test the Reader", "In progress: 53 primer facts approved by you, 27 GEB facts drafted (kept on your laptop), four small readers ready to compare."],
 ];
 
 const GLOSSARY = [
@@ -568,6 +572,7 @@ const GLOSSARY = [
 ];
 
 const LOG = [
+  ["2026-11-30", "Stage 5.1 started. Your calls: forall x chapter 1 as the primer; Claude drafts facts and you check each; no 3B model, small readers instead (spaCy rules, Needle, trained Needle, NuExtract-tiny); everything stays local. The answer key was upgraded to kernel-ready facts. Your idea, MarkItDown for every file format, is recorded for Stage 5.4."],
   ["2026-11-27", "Rewritten in plain language: every part now opens with one everyday sentence, then the details. Added “How to read this map”, “Where your data lives” and a glossary. The Ear is now “kept for a future job”: your decision (DS.3) to keep it as the command-to-tool-call layer for Phase 7, with the probe results."],
   ["2026-11-27", "Stage 4.6 merged; Phase 4 complete and closed (#16). The Ear was relabelled: it was never removed. Memory parts reworded, and Yewtree moved into the Memory layer, where it works."],
   ["2026-11-27", "Map created."],
